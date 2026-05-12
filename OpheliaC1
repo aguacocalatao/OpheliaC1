@@ -1,0 +1,299 @@
+local player = game.Players.LocalPlayer
+
+local UIS = game:GetService("UserInputService")
+local vim = game:GetService("VirtualInputManager")
+local TweenService = game:GetService("TweenService")
+local camera = workspace.CurrentCamera
+local Workspace = game:GetService("Workspace")
+
+--------------------------------------------------
+-- PROXIMITY PROMPTS AUTOMÁTICO
+--------------------------------------------------
+
+local function updateProximityPrompts()
+	for _, descendant in ipairs(Workspace:GetDescendants()) do
+		if descendant:IsA("ProximityPrompt") then
+			descendant.HoldDuration = 0.0001
+		end
+	end
+end
+
+updateProximityPrompts()
+
+Workspace.DescendantAdded:Connect(function(descendant)
+	if descendant:IsA("ProximityPrompt") then
+		descendant.HoldDuration = 0.0001
+	end
+end)
+
+--------------------------------------------------
+-- GUI MODERNA
+--------------------------------------------------
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "ModernTeleportGUI"
+gui.Parent = game.CoreGui
+gui.ResetOnSpawn = false
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 260, 0, 340)
+main.Position = UDim2.new(0, 20, 0.5, -170)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+main.BorderSizePixel = 0
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0,16)
+mainCorner.Parent = main
+
+local stroke = Instance.new("UIStroke")
+stroke.Parent = main
+stroke.Color = Color3.fromRGB(60,60,60)
+stroke.Thickness = 1.2
+
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Size = UDim2.new(1,0,0,45)
+title.BackgroundTransparency = 1
+title.Text = "Ophelia Chapter 1 - Script"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = Color3.new(1,1,1)
+
+local divider = Instance.new("Frame")
+divider.Parent = main
+divider.Position = UDim2.new(0,15,0,45)
+divider.Size = UDim2.new(1,-30,0,1)
+divider.BackgroundColor3 = Color3.fromRGB(45,45,45)
+divider.BorderSizePixel = 0
+
+local container = Instance.new("Frame")
+container.Parent = main
+container.BackgroundTransparency = 1
+container.Position = UDim2.new(0,10,0,55)
+container.Size = UDim2.new(1,-20,1,-65)
+
+local layout = Instance.new("UIListLayout")
+layout.Parent = container
+layout.Padding = UDim.new(0,7)
+
+--------------------------------------------------
+-- BOTÃO MODERNO
+--------------------------------------------------
+
+local function createButton(text, callback)
+
+	local button = Instance.new("TextButton")
+	button.Parent = container
+	button.Size = UDim2.new(1,0,0,38)
+	button.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	button.TextColor3 = Color3.new(1,1,1)
+	button.BorderSizePixel = 0
+	button.Font = Enum.Font.GothamMedium
+	button.TextSize = 14
+	button.Text = text
+	button.AutoButtonColor = false
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0,10)
+	corner.Parent = button
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Parent = button
+	stroke.Color = Color3.fromRGB(55,55,55)
+	stroke.Thickness = 1
+
+	-- Hover animation
+	button.MouseEnter:Connect(function()
+		TweenService:Create(
+			button,
+			TweenInfo.new(0.15),
+			{BackgroundColor3 = Color3.fromRGB(45,45,45)}
+		):Play()
+	end)
+
+	button.MouseLeave:Connect(function()
+		TweenService:Create(
+			button,
+			TweenInfo.new(0.15),
+			{BackgroundColor3 = Color3.fromRGB(30,30,30)}
+		):Play()
+	end)
+
+	button.MouseButton1Click:Connect(callback)
+end
+
+--------------------------------------------------
+-- FUNÇÃO SEGURAR E
+--------------------------------------------------
+
+local function holdE()
+	for i = 1, 2 do
+		vim:SendKeyEvent(true, Enum.KeyCode.E, false, nil)
+		task.wait(0.1)
+		vim:SendKeyEvent(false, Enum.KeyCode.E, false, nil)
+		task.wait(0.08)
+	end
+end
+
+--------------------------------------------------
+-- FIRST SCENE
+--------------------------------------------------
+
+local function firstScene()
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	hrp.CFrame = CFrame.new(6, 22, -345)
+end
+
+createButton("First Scene [F]", firstScene)
+
+--------------------------------------------------
+-- CHASE ENTRANCE
+--------------------------------------------------
+
+local function chaseEntrance()
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	hrp.CFrame = CFrame.new(-699, 19, -1246)
+end
+
+createButton("Chase Entrance [G]", chaseEntrance)
+
+--------------------------------------------------
+-- CHASE
+--------------------------------------------------
+
+local function chase()
+
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	hrp.CFrame = CFrame.new(-427, 18, -1163)
+
+	task.wait(0.1)
+
+	camera.CFrame = camera.CFrame * CFrame.Angles(0, math.rad(180), 0)
+
+	task.wait(0.1)
+
+	vim:SendKeyEvent(true, Enum.KeyCode.E, false, nil)
+	task.wait(0.1)
+	vim:SendKeyEvent(false, Enum.KeyCode.E, false, nil)
+end
+
+createButton("Chase [H]", chase)
+
+--------------------------------------------------
+-- BUTTON PRESS
+--------------------------------------------------
+
+local function buttonPress()
+
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	local locations1 = {
+		Vector3.new(-711, 79, 154),
+		Vector3.new(-789, 79, 108),
+		Vector3.new(-846, 79, -7),
+		Vector3.new(-699, 79, -33),
+		Vector3.new(-764, 79, -7),
+		Vector3.new(-692, 79, 7),
+		Vector3.new(-729, 79, 23),
+		Vector3.new(-675, 79, 77),
+		Vector3.new(-748, 79, 60)
+	}
+
+	local locations2 = {
+		Vector3.new(-739, 79, 151),
+		Vector3.new(-819, 79, 124),
+		Vector3.new(-824, 79, -60),
+		Vector3.new(-789, 79, -99),
+		Vector3.new(-756, 79, -61),
+		Vector3.new(-694, 79, -84),
+		Vector3.new(-739, 79, 171)
+	}
+
+	local function tp(pos)
+		hrp.CFrame = CFrame.new(pos)
+
+		task.wait(0.1)
+
+		holdE()
+
+		task.wait(0.1)
+	end
+
+	for _, pos in ipairs(locations1) do
+		tp(pos)
+	end
+
+	camera.CFrame = camera.CFrame * CFrame.Angles(0, math.rad(-90), 0)
+
+	task.wait(0.2)
+
+	for _, pos in ipairs(locations2) do
+		tp(pos)
+	end
+end
+
+createButton("ButtonPress [J]", buttonPress)
+
+--------------------------------------------------
+-- SEMI FINAL
+--------------------------------------------------
+
+local function semiFinal()
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	hrp.CFrame = CFrame.new(-640, 79, -11)
+end
+
+createButton("Semi-Final [K]", semiFinal)
+
+--------------------------------------------------
+-- FINAL
+--------------------------------------------------
+
+local function finalScene()
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hrp = char:WaitForChild("HumanoidRootPart")
+
+	hrp.CFrame = CFrame.new(-753, 79, -51)
+end
+
+createButton("Final [L]", finalScene)
+
+--------------------------------------------------
+-- KEYBINDS
+--------------------------------------------------
+
+UIS.InputBegan:Connect(function(input, gameProcessed)
+
+	if gameProcessed then
+		return
+	end
+
+	if input.KeyCode == Enum.KeyCode.F then
+		firstScene()
+
+	elseif input.KeyCode == Enum.KeyCode.G then
+		chaseEntrance()
+
+	elseif input.KeyCode == Enum.KeyCode.H then
+		chase()
+
+	elseif input.KeyCode == Enum.KeyCode.J then
+		buttonPress()
+
+	elseif input.KeyCode == Enum.KeyCode.K then
+		semiFinal()
+
+	elseif input.KeyCode == Enum.KeyCode.L then
+		finalScene()
+	end
+end)
